@@ -1,5 +1,6 @@
 import React from "react"
-import { AiOutlineGithub, AiOutlineLinkedin } from "react-icons/ai"
+import { AiOutlineLinkedin } from "react-icons/ai"
+import { HiOutlineMail } from "react-icons/hi"
 
 const Footer = () => {
   return (
@@ -8,13 +9,11 @@ const Footer = () => {
         <p>© {new Date().getFullYear()} Răzvan Valentin Pașca</p>
         <div className="flex items-center gap-3">
           <a
-            href="https://github.com/vrazvanpasca"
-            rel="noreferrer"
-            target="_blank"
-            aria-label="GitHub"
+            href="mailto:v.razvanpasca@gmail.com"
+            aria-label="Email"
             className="rounded-full p-1.5 transition-transform hover:-translate-y-0.5"
           >
-            <AiOutlineGithub size={22} />
+            <HiOutlineMail size={22} />
           </a>
           <a
             href="https://www.linkedin.com/in/razvanpasca/"

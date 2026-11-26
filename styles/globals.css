@@ -25,22 +25,65 @@
     z-index: -1;
     background:
       radial-gradient(ellipse 80% 50% at 50% -20%, rgba(13, 148, 136, 0.14), transparent 60%),
-      radial-gradient(ellipse 45% 35% at 100% 0%, rgba(13, 148, 136, 0.08), transparent 55%);
+      radial-gradient(ellipse 45% 35% at 100% 0%, rgba(13, 148, 136, 0.08), transparent 55%),
+      linear-gradient(rgba(28, 25, 23, 0.035) 1px, transparent 1px) 0 0 / 100% 48px,
+      linear-gradient(90deg, rgba(28, 25, 23, 0.035) 1px, transparent 1px) 0 0 / 48px 100%;
   }
 
   .dark body::before {
     background:
       radial-gradient(ellipse 80% 50% at 50% -20%, rgba(45, 212, 191, 0.1), transparent 60%),
-      radial-gradient(ellipse 45% 35% at 100% 0%, rgba(13, 148, 136, 0.08), transparent 55%);
+      radial-gradient(ellipse 45% 35% at 100% 0%, rgba(13, 148, 136, 0.08), transparent 55%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 100% 48px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 48px 100%;
   }
 }
 
 @layer components {
+  .tag {
+    @apply rounded-md border border-stone-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-stone-950;
+    @apply inline-flex items-center justify-center rounded-lg bg-teal-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-stone-950;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-full border border-stone-300 bg-transparent px-6 py-3 text-sm font-semibold text-stone-800 transition-colors hover:border-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:border-stone-700 dark:text-stone-100 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:ring-offset-stone-950;
+    @apply inline-flex items-center justify-center rounded-lg border border-stone-300 bg-transparent px-6 py-3 text-sm font-semibold text-stone-800 transition-colors hover:border-teal-600 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:border-stone-700 dark:text-stone-100 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:ring-offset-stone-950;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

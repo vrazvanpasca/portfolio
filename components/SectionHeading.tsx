@@ -10,7 +10,7 @@ const SectionHeading = ({
   return (
     <div className="mb-8 text-center">
       {eyebrow ? (
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-teal-700 dark:text-teal-400">
+        <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-teal-700 dark:text-teal-400">
           {eyebrow}
         </p>
       ) : null}

@@ -5,38 +5,51 @@ const skillGroups = [
   {
     title: "Frontend",
     skills: [
+      "React",
+      "Next.js",
+      "Vue",
+      "React Native",
       "TypeScript",
       "JavaScript",
-      "React",
-      "React Native",
-      "Next.js",
-      "HTML",
-      "CSS",
-      "Tailwind CSS",
-      "Material UI",
+      "HTML5",
+      "CSS3 / SCSS",
+      "Redux",
+      "Micro-frontends",
+      "Design systems",
+      "Storybook",
     ],
   },
   {
-    title: "Backend",
+    title: "Backend & cloud",
     skills: [
       "Node.js",
-      "Express",
       "NestJS",
+      "Python",
       "REST",
       "GraphQL",
       "MySQL",
-      "MongoDB",
+      "AWS",
+      "Docker",
+      "Strapi",
+      "AEM",
+      "Magnolia",
     ],
   },
   {
-    title: "Quality & tooling",
+    title: "AI",
+    skills: ["Claude (Anthropic)", "OpenAI", "Cursor", "AI code review", "LLM-powered features"],
+  },
+  {
+    title: "Quality & delivery",
     skills: [
-      "GitHub",
-      "Docker",
+      "Jest",
+      "React Testing Library",
       "Cypress",
       "Puppeteer",
-      "React Testing Library",
-      "Figma",
+      "Jenkins",
+      "CI/CD",
+      "A/B testing",
+      "WCAG accessibility",
     ],
   },
 ]
@@ -49,37 +62,41 @@ const AboutSection = () => {
       <div className="flex flex-col items-start gap-12 md:flex-row md:gap-16">
         <div className="w-full space-y-5 text-base leading-relaxed text-stone-600 md:w-1/2 dark:text-stone-300">
           <p>
-            I&apos;m a software engineer based in Cluj-Napoca, Romania. I
-            graduated from the Technical University of Cluj-Napoca (Automation
-            and Computer Science) in 2020 with a B.S. in Computer Engineering,
-            and I&apos;ve been shipping production software since 2018.
+            I&apos;m a senior frontend / full stack engineer based in
+            Cluj-Napoca, Romania, with 8+ years of shipping production
+            software. I work mostly with React, Next.js, TypeScript, and
+            Node.js, and I&apos;m currently building betPawa&apos;s web
+            platform at pawaTech.
           </p>
           <p>
-            My work sits between product and engineering: performant interfaces,
-            reliable APIs, and the tests and tooling that keep them that way. I
-            have contributed to international teams on consumer lottery
-            products, enterprise planning platforms, hospitality software, and
-            mobile apps used across Romania.
+            My work sits between product and engineering: design systems and
+            frontend architecture, high-traffic consumer interfaces, the
+            services behind them, and the tests and pipelines that keep them
+            reliable. I&apos;ve done this in regulated industries — sports
+            betting and the UK National Lottery — and in enterprise products
+            at Siemens and Anaplan.
           </p>
           <p>
-            Outside of work I read, travel, cook, and stay active — the same
-            curiosity I bring to building software. I&apos;m always interested
-            in thoughtful product work and new collaborations.
+            I use AI as part of the job, not as a demo: Claude and Cursor for
+            day-to-day development and automated code review, and OpenAI
+            models for product features such as an in-app assistant.
+          </p>
+          <p>
+            I hold a B.Sc. in Computer Science from the Technical University of
+            Cluj-Napoca (2016–2020) and speak Romanian, English, and some
+            French.
           </p>
         </div>
 
         <div className="w-full space-y-8 md:w-1/2">
           {skillGroups.map((group) => (
             <div key={group.title}>
-              <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">
+              <h3 className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">
                 {group.title}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200"
-                  >
+                  <span key={skill} className="tag">
                     {skill}
                   </span>
                 ))}

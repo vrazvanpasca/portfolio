@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useState, useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
 import { RiMoonFill, RiSunLine } from "react-icons/ri"
 import { IoMdMenu, IoMdClose } from "react-icons/io"
@@ -13,6 +13,7 @@ interface NavItem {
 const NAV_ITEMS: Array<NavItem> = [
   { label: "Home", page: "home" },
   { label: "About", page: "about" },
+  { label: "Experience", page: "experience" },
   { label: "Work", page: "projects" },
   { label: "Contact", page: "contact" },
 ]
@@ -21,12 +22,12 @@ export default function Navbar() {
   const { systemTheme, theme, setTheme } = useTheme()
   const currentTheme = theme === "system" ? systemTheme : theme
   const [navbar, setNavbar] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
   const [active, setActive] = useState("home")
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   useEffect(() => {
     const ids = NAV_ITEMS.map((item) => item.page)
@@ -68,7 +69,7 @@ export default function Navbar() {
           onClick={(event) => scrollTo(event, "home")}
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-sm font-bold tracking-tight text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-700 font-mono text-sm font-bold tracking-tight text-white">
               RP
             </span>
             <span className="text-base font-semibold tracking-tight text-stone-900 dark:text-stone-50">
@@ -113,7 +114,7 @@ export default function Navbar() {
             <a
               key={item.page}
               href={`#${item.page}`}
-              className={`cursor-pointer rounded-md px-2 py-2 text-sm font-medium transition-colors hover:text-teal-700 dark:hover:text-teal-300 ${
+              className={`cursor-pointer rounded-md px-2 py-2 font-mono text-[13px] font-medium transition-colors hover:text-teal-700 dark:hover:text-teal-300 ${
                 active === item.page
                   ? "text-teal-700 dark:text-teal-300"
                   : "text-stone-600 dark:text-stone-300"
@@ -123,6 +124,12 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
+          <a
+            href="mailto:v.razvanpasca@gmail.com"
+            className="mt-2 rounded-lg bg-teal-700 px-3 py-2 text-center font-mono text-[13px] font-medium text-white transition-colors hover:bg-teal-800 md:mt-0"
+          >
+            Hire me
+          </a>
           <span className="hidden md:block">
             {mounted ? (
               <button
